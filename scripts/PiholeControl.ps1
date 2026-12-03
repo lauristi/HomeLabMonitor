@@ -100,7 +100,7 @@ try {
         # 2) Estado atual
         $enabled = Get-BlockingEnabled $PiholeUrl $headers
 
-        # 3) Clique no botao: alterna bloqueio e confirma novo estado
+        # 3) Clique no botao: alterna bloqueio e le o novo estado direto da resposta
         if ($Action -eq 'toggle') {
             if ($enabled) {
                 $timer = if ($DisableSeconds -gt 0) { $DisableSeconds } else { $null }
@@ -108,28 +108,33 @@ try {
             } else {
                 $body  = @{ blocking = $true; timer = $null } | ConvertTo-Json
             }
-            Invoke-RestMethod -Method Post -Uri "$PiholeUrl/api/dns/blocking" -Headers $headers `
-                -ContentType 'application/json' -Body $body -TimeoutSec 6 | Out-Null
-            Start-Sleep -Milliseconds 400
-            $enabled = Get-BlockingEnabled $PiholeUrl $headers
+            $resp = Invoke-RestMethod -Method Post -Uri "$PiholeUrl/api/dns/blocking" -Headers $headers `
+                -ContentType 'application/json' -Body $body -TimeoutSec 6
+            if ($null -ne $resp -and $null -ne $resp.blocking) {
+                $enabled = (([string]$resp.blocking) -in @('enabled', 'True'))
+            } else {
+                $enabled = Get-BlockingEnabled $PiholeUrl $headers
+            }
         }
 
         if ($enabled) { $text = 'ATIVO';   $color = $CorOk   }
         else          { $text = 'PAUSADO'; $color = $CorCrit }
+
+        # Atualiza a UI imediatamente antes do logout
+        Update-Widget $Rainmeter $Config $text $color $null
     }
     catch {
         $err = $_.Exception.Message
+        Update-Widget $Rainmeter $Config $text $color $err
     }
     finally {
-        # 4) Logout (nao deixa sessoes abertas no Pi-hole)
+        # 4) Logout em segundo plano (nao deixa sessoes abertas no Pi-hole)
         if ($sid) {
             try {
                 Invoke-RestMethod -Method Delete -Uri "$PiholeUrl/api/auth" -Headers @{ sid = $sid } -TimeoutSec 4 | Out-Null
             } catch { }
         }
     }
-
-    Update-Widget $Rainmeter $Config $text $color $err
 }
 finally {
     if ($got) {
