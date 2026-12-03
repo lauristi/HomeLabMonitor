@@ -1,0 +1,4 @@
+# Configuracao pessoal com IP do servidor e senha do Pi-hole (nunca versionar)
+Config.inc
+*.config.ps1
+!*.config.example.ps1
