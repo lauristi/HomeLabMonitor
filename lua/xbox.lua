@@ -11,7 +11,7 @@
 
 local NONE = '0,0,0,0'
 
-local corOk, corAviso, corCrit, corNeutro, corAzul, corDim, corOutline
+local corOk, corAviso, corCrit, corNeutro, corAzul, corDim, corOutline, corTexto, corGameAtivo
 local settleSec, stableSec
 local levels = {}
 
@@ -31,15 +31,21 @@ local function set_connected(connected)
 
     if connected then
         SKIN:Bang('!SetVariable', 'XboxConnected', '1')
+        SKIN:Bang('!SetOption', 'TituloGame', 'FontColor', corGameAtivo)
+        SKIN:Bang('!UpdateMeter', 'TituloGame')
         SKIN:Bang('!EnableMeasure', 'mGpuTick')
         SKIN:Bang('!CommandMeasure', 'mGpuRun', 'Run')
         SKIN:Bang('!UpdateMeasure', 'mGpu')
         SKIN:Bang('!UpdateMeasure', 'mGameIconVis')
+        SKIN:Bang('!Redraw')
     else
         SKIN:Bang('!SetVariable', 'XboxConnected', '0')
+        SKIN:Bang('!SetOption', 'TituloGame', 'FontColor', corTexto)
+        SKIN:Bang('!UpdateMeter', 'TituloGame')
         SKIN:Bang('!DisableMeasure', 'mGpuTick')
         SKIN:Bang('!UpdateMeasure', 'mGpu')
         SKIN:Bang('!UpdateMeasure', 'mGameIconVis')
+        SKIN:Bang('!Redraw')
     end
 end
 
@@ -78,8 +84,10 @@ function Initialize()
     corCrit    = SKIN:GetVariable('CorCrit',    '255,85,85,255')
     corNeutro  = SKIN:GetVariable('CorNeutro',  '140,140,140,255')
     corAzul    = SKIN:GetVariable('CorCpu',     '80,180,255,255')
-    corDim     = SKIN:GetVariable('CorDim',     '255,255,255,45')
-    corOutline = SKIN:GetVariable('CorOutline', '255,255,255,170')
+    corDim       = SKIN:GetVariable('CorDim',       '255,255,255,45')
+    corOutline   = SKIN:GetVariable('CorOutline',   '255,255,255,170')
+    corTexto     = SKIN:GetVariable('Cor',          '255,255,255,230')
+    corGameAtivo = SKIN:GetVariable('CorGameAtivo', '118,185,0,255')
 
     settleSec  = tonumber(SKIN:GetVariable('XbSettle', '10')) or 10
     stableSec  = tonumber(SKIN:GetVariable('XbStable', '5'))  or 5
