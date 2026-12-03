@@ -11,16 +11,16 @@ Widget leve para desktop Windows (Rainmeter) que centraliza o monitoramento de u
 <table>
   <thead>
     <tr>
-      <th align="center">Expandido — Modo Game Ativo</th>
-      <th align="center">Expandido — Standby / Pi-hole Pausado</th>
-      <th align="center">Modo Compacto (Recolhido)</th>
+      <th width="33%" align="center">Modo Game Ativo</th>
+      <th width="33%" align="center">Standby / Pi-hole Pausado</th>
+      <th width="33%" align="center">Modo Compacto</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td align="center" valign="top"><img src="docs/preview-game-active.png" width="260" alt="HomeLab Monitor com modo Game ativo" /></td>
-      <td align="center" valign="top"><img src="docs/preview-standby.png" width="260" alt="HomeLab Monitor com GPU em Standby e Pi-hole pausado" /></td>
-      <td align="center" valign="top"><img src="docs/preview-compact.png" width="260" alt="HomeLab Monitor em modo compacto" /></td>
+      <td width="33%" align="center" valign="top"><img src="docs/preview-game-active.png" width="240" alt="HomeLab Monitor com modo Game ativo" /></td>
+      <td width="33%" align="center" valign="top"><img src="docs/preview-standby.png" width="240" alt="HomeLab Monitor com GPU em Standby e Pi-hole pausado" /></td>
+      <td width="33%" align="center" valign="top"><img src="docs/preview-compact.png" width="240" alt="HomeLab Monitor em modo compacto" /></td>
     </tr>
   </tbody>
 </table>
